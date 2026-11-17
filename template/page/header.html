@@ -1,5 +1,8 @@
-{assign var=TS value=$Template->getAttribute('TemplateSetting')}
-{assign var=showHeader value=$TS->getAttribute('showHeader')}
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=showHeader value=$TemplateData->getAttribute('showHeader')}
+{assign var=Site value=$TemplateData->getAttribute('Site')}
+{assign var=showPageTitle value=$TemplateData->getAttribute('showPageTitle')}
+{assign var=showPageShort value=$TemplateData->getAttribute('showPageShort')}
 
 {if $showHeader}
 {strip}

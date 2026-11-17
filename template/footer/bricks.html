@@ -1,5 +1,6 @@
-{assign var=Setting value=$Template->getAttribute('TemplateSetting')}
-{assign var=BricksManager value=$Setting->getAttribute('BricksManager')}
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=Site value=$TemplateData->getAttribute('Site')}
+{assign var=BricksManager value=$TemplateData->getAttribute('BricksManager')}
 {assign var=footerBricks value=$BricksManager->getBricksByArea('footer', $Site)}
 
 {if !empty($footerBricks)}

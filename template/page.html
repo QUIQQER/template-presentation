@@ -1,4 +1,7 @@
-{assign var=Settings value=$Template->getAttribute('TemplateSetting')}
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=startPage value=$TemplateData->getAttribute('startPage')}
+{assign var=BricksManager value=$TemplateData->getAttribute('BricksManager')}
+{assign var=Site value=$TemplateData->getAttribute('Site')}
 {assign var=headerBricks value=$BricksManager->getBricksByArea('header', $Site)}
 {assign var=headerSuffix value=$BricksManager->getBricksByArea('headerSuffix', $Site)}
 {assign var=footerPrefix value=$BricksManager->getBricksByArea('footerPrefix', $Site)}
@@ -13,7 +16,7 @@
     {/if}
 
     {if $Template->getAttribute('template-header')}
-        {fetch template="template/page/header.html" showPageTitle=$showPageTitle showPageShort=$showPageShort Site=$Site Template=$Template}
+        {fetch template="template/page/header.html" Template=$Template}
     {/if}
 
     {template_event name="quiqqer::template::body::afterHeader" Template=$Template}
@@ -69,7 +72,7 @@
     {template_event name="quiqqer::template::body::beforeFooter" Template=$Template}
 
     {if $Template->getAttribute('template-footer')}
-        {fetch template="template/footer.html" Site=$Site  Template=$Template}
+        {fetch template="template/footer.html" Template=$Template}
     {/if}
     
     {template_event name="quiqqer::template::body::pageEnd" Template=$Template}

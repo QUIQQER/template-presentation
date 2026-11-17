@@ -125,10 +125,10 @@ final class ProjectColorsIntegrationTest extends TestCase
         $Reflection->getProperty('Site')->setValue(null, $Site);
         $variables = $Reflection->getMethod('getCssVariables')->invoke(null);
 
-        $Setting = new QUI\QDOM();
-        $Setting->setAttribute('cssVariables', $variables);
+        $TemplateData = new QUI\QDOM();
+        $TemplateData->setAttribute('cssVariables', $variables);
         $Template = new QUI\QDOM();
-        $Template->setAttribute('TemplateSetting', $Setting);
+        $Template->setAttribute('TemplateData', $TemplateData);
 
         require_once OPT_DIR . 'smarty/smarty/libs/bootstrap.php';
         $Engine = new \Smarty();

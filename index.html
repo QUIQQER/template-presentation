@@ -1,10 +1,20 @@
-{assign var=colorMode value=$Template->getAttribute('TemplateSetting')->getAttribute('colorMode')}
-{assign var=Setting value=$Template->getAttribute('TemplateSetting')}
-{assign var=showSocialInMenu value=$Setting->getAttribute('showSocialInMenu')}
-{assign var=navStyle value=$Setting->getAttribute('navStyle')}
-{assign var=navPos value=$Setting->getAttribute('navPos')}
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=colorMode value=$TemplateData->getAttribute('colorMode')}
+{assign var=showSocialInMenu value=$TemplateData->getAttribute('showSocialInMenu')}
+{assign var=navPos value=$TemplateData->getAttribute('navPos')}
+{assign var=BricksManager value=$TemplateData->getAttribute('BricksManager')}
+{assign var=navBarScrollOffset value=$TemplateData->getAttribute('navBarScrollOffset')}
+{assign var=scrollOffset value=$TemplateData->getAttribute('scrollOffset')}
+{assign var=bodyClass value=$TemplateData->getAttribute('bodyClass')}
+{assign var=typeClass value=$TemplateData->getAttribute('typeClass')}
+{assign var=pageCustomClass value=$TemplateData->getAttribute('pageCustomClass')}
+{assign var=showHeader value=$TemplateData->getAttribute('showHeader')}
+{assign var=headerArea value=$TemplateData->getAttribute('headerArea')}
+{assign var=overlineStyle value=$TemplateData->getAttribute('overlineStyle')}
+{assign var=useSlideOutMenu value=$TemplateData->getAttribute('useSlideOutMenu')}
+
 {assign var=topBannerBricks value=$BricksManager->getBricksByArea('topBanner', $Site)}
-{capture assign=socialMenuHtml}{fetch template="template/menu/mobileSocial.html" Project=$Project Template=$Template Site=$Site}{/capture}
+{capture assign=socialMenuHtml}{fetch template="template/menu/mobileSocial.html" Template=$Template}{/capture}
 
 <!doctype html>
 <html data-presentation-mode="{$colorMode.defaultMode|escape:'html'}" data-presentation-allow-visitor="{if $colorMode.allowVisitor}1{else}0{/if}"{if $colorMode.allowVisitor} data-presentation-mode-storage="{$colorMode.storageKey|escape:'html'}"{/if} itemscope itemtype="{$Site->getAttribute('meta.itemscope')}" lang="{$Project->getLang()}">
@@ -42,8 +52,8 @@
     {$Template->getHeader()}
 
     <script>
-        const HEADER_BAR_SCROLL_OFFSET = {$Setting->getAttribute('navBarScrollOffset')};
-        window.SCROLL_OFFSET = {$Setting->getAttribute('scrollOffset')|default:0};
+        const HEADER_BAR_SCROLL_OFFSET = {$navBarScrollOffset};
+        window.SCROLL_OFFSET = {$scrollOffset|default:0};
         const CONTENT_TABLE_SCROLL = 1;
         {if $navPos == 'fix'}const NAV_IS_FIXED = true;{/if}
         {if $navPos == 'autoHide'}const NAV_AUTO_HIDE = true;{/if}
@@ -61,7 +71,7 @@
 
     {template_event name="quiqqer::template::header::end" Template=$Template}
 </head>
-<body class="{$bodyClass} page-{$Site->getId()} {$typeClass} {$pageCustomClass} {if $showHeader || $headerArea}header-displayed{else}header-hidden{/if}" data-tpl-overline="{$Setting->getAttribute('overlineStyle')}" id="body-top">
+<body class="{$bodyClass} page-{$Site->getId()} {$typeClass} {$pageCustomClass} {if $showHeader || $headerArea}header-displayed{else}header-hidden{/if}" data-tpl-overline="{$overlineStyle}" id="body-top">
 
 {template_event name="quiqqer::template::body::begin" Template=$Template}
 
@@ -84,17 +94,7 @@
 
 {template_event name="quiqqer::template::body::afterMenu" Template=$Template}
 
-{fetch template="template/page.html"
-    Project=$Project
-    Template=$Template
-    Site=$Site
-    showPageTitle=$showPageTitle
-    showPageShort=$showPageShort
-    startPage=$startPage
-    BricksManager=$BricksManager
-    showBreadcrumb=$showBreadcrumb
-    Breadcrumb=$Breadcrumb
-}
+{fetch template="template/page.html" Template=$Template}
 
 {if $useSlideOutMenu}
 </div>
@@ -104,7 +104,7 @@
 {fetch template="template/toTop.html"}
 
 {* javascript *}
-{fetch template="template/scripts.html" Template=$Template URL_OPT_DIR=$URL_OPT_DIR}
+{fetch template="template/scripts.html" Template=$Template}
 
 {template_event name="quiqqer::template::body::end" Template=$Template}
 

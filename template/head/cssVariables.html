@@ -1,4 +1,5 @@
-{assign var=css value=$Template->getAttribute('TemplateSetting')->getAttribute('cssVariables')}
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=css value=$TemplateData->getAttribute('cssVariables')}
 
 <style>
     :root {

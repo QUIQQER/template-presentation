@@ -7,11 +7,16 @@
   Otherwise it will produce a double inline padding (because of double .grid-container class)
 *}
 
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=BricksManager value=$TemplateData->getAttribute('BricksManager')}
+{assign var=showHeader value=$TemplateData->getAttribute('showHeader')}
+{assign var=showPageTitle value=$TemplateData->getAttribute('showPageTitle')}
+{assign var=showPageShort value=$TemplateData->getAttribute('showPageShort')}
+{assign var=mainContentSpacingTopCSSVar value=$TemplateData->getAttribute('mainContentSpacingTopCSSVar')}
+{assign var=mainContentSpacingBottomCSSVar value=$TemplateData->getAttribute('mainContentSpacingBottomCSSVar')}
+
 {assign var=prefixContentBricks value=$BricksManager->getBricksByArea('prefixContentBricks', $Site)}
 {assign var=suffixContentBricks value=$BricksManager->getBricksByArea('suffixContentBricks', $Site)}
-{assign var=TS value=$Template->getAttribute('TemplateSetting')}
-{assign var=mainContentSpacingTopCSSVar value=$TS->getAttribute('mainContentSpacingTopCSSVar')}
-{assign var=mainContentSpacingBottomCSSVar value=$TS->getAttribute('mainContentSpacingBottomCSSVar')}
 
 {if !empty($prefixContentBricks)}
     <div class="tpl-brickArea-contentPrefix qui-content-grid">

@@ -1,10 +1,10 @@
-{assign var=Setting value=$Template->getAttribute('TemplateSetting')}
-{assign var=Project value=$Site->getProject()}
-{assign var=logos value=$Setting->getAttribute('navigationLogos')}
-{assign var=logoSize value=$Setting->getAttribute('logoSize')}
-{assign var=logoMaxWidth value=$Setting->getAttribute('logoMaxWidth')}
-{assign var=logoTitle value=$Setting->getAttribute('logoTitle')}
-{assign var=colorMode value=$Setting->getAttribute('colorMode')}
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=Project value=$TemplateData->getAttribute('Site')->getProject()}
+{assign var=logos value=$TemplateData->getAttribute('navigationLogos')}
+{assign var=logoSize value=$TemplateData->getAttribute('logoSize')}
+{assign var=logoMaxWidth value=$TemplateData->getAttribute('logoMaxWidth')}
+{assign var=logoTitle value=$TemplateData->getAttribute('logoTitle')}
+{assign var=colorMode value=$TemplateData->getAttribute('colorMode')}
 
 {if $logos.standard || $logos.dark || $logos.transparent}
 <div class="header-bar-logo" style="{if $logoMaxWidth}--_q-controlConf-logo-width: {$logoMaxWidth}px;{/if}{if $logoSize.height}--_q-controlConf-logo-height: {$logoSize.height}px;{/if}">

@@ -1,13 +1,14 @@
-{assign var=Setting value=$Template->getAttribute('TemplateSetting')}
-{assign var=MegaMenu value=$Setting->getAttribute('MegaMenu')}
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=navInitialTransparent value=$TemplateData->getAttribute('navInitialTransparent')}
+{assign var=MegaMenu value=$TemplateData->getAttribute('MegaMenu')}
+{assign var=navStyle value=$TemplateData->getAttribute('navStyle')}
+{assign var=navPos value=$TemplateData->getAttribute('navPos')}
 
-{assign var=t value=$MegaMenu->prependHTML({fetch template="template/menu/prefix.html" Site=$Site Template=$Template})}
-{assign var=t value=$MegaMenu->appendHTML({fetch template="template/menu/suffix.html" Site=$Site Template=$Template})}
+{assign var=t value=$MegaMenu->prependHTML({fetch template="template/menu/prefix.html" Template=$Template})}
+{assign var=t value=$MegaMenu->appendHTML({fetch template="template/menu/suffix.html" Template=$Template})}
 
-{assign var=navStyle value=$Setting->getAttribute('navStyle')}
-{assign var=navPos value=$Setting->getAttribute('navPos')}
 {assign var=navInitialTransparentClass value=''}
-{if $Setting->getAttribute('navInitialTransparent')}
+{if $navInitialTransparent}
     {assign var=navInitialTransparentClass value='header-bar--initial-transparent'}
 {/if}
 

@@ -14,7 +14,7 @@ if (count($BricksManager->getBricksByArea('header', $Site)) > 0) {
 /**
  * Template config
  */
-$templateSettings = QUI\TemplatePresentation\Utils::getConfig([
+$templateData = QUI\TemplatePresentation\Utils::getConfig([
     'headerArea' => $headerArea,
     'Project' => $Project,
     'Site' => $Site,
@@ -101,48 +101,48 @@ if (
 
 $MegaMenu = new QUI\Menu\MegaMenu($params);
 
-$templateSettings['navigationLogos'] = QUI\TemplatePresentation\NavigationLogo::getImages(
+$templateData['navigationLogos'] = QUI\TemplatePresentation\NavigationLogo::getImages(
     $Project,
     $Site,
-    (bool)$templateSettings['navInitialTransparent']
+    (bool)$templateData['navInitialTransparent']
 );
-$templateSettings['LogoForTransparentNav'] = $templateSettings['navigationLogos']['transparent'];
-$templateSettings['logoMaxWidth'] = max(0, (int)$Project->getConfig('templatePresentation.settings.logoWidth'));
+$templateData['LogoForTransparentNav'] = $templateData['navigationLogos']['transparent'];
+$templateData['logoMaxWidth'] = max(0, (int)$Project->getConfig('templatePresentation.settings.logoWidth'));
 
 /**
  * Language select
  */
 $LangSelectControl = null;
 
-if ($templateSettings['showLangSelectNav']) {
+if ($templateData['showLangSelectNav']) {
     $LangSelectControl = new QUI\Bricks\Controls\LanguageSwitches\DropDown([
         'Site' => $Site,
-        'buttonShowFlag' => $templateSettings['showFlag'],
-        'buttonText' => $templateSettings['showText'],
+        'buttonShowFlag' => $templateData['showFlag'],
+        'buttonText' => $templateData['showText'],
         'arrowIconCssClass' => $menuDropdownIcon
     ]);
 }
 
-$templateSettings['LangSelectControl'] = $LangSelectControl;
+$templateData['LangSelectControl'] = $LangSelectControl;
 
 // footer variant: flat link list instead of a dropdown (a dropdown at the
 // bottom of the page would open past the viewport edge)
 $LangSelectFooterControl = null;
 
-if ($templateSettings['showLangSelectFooter']) {
+if ($templateData['showLangSelectFooter']) {
     $LangSelectFooterControl = new QUI\Bricks\Controls\LanguageSwitches\Flags([
         'Site' => $Site,
-        'showFlags' => $templateSettings['showFlag'],
-        'showText' => (bool)$templateSettings['showText']
+        'showFlags' => $templateData['showFlag'],
+        'showText' => (bool)$templateData['showText']
     ]);
 }
 
-$templateSettings['LangSelectFooterControl'] = $LangSelectFooterControl;
+$templateData['LangSelectFooterControl'] = $LangSelectFooterControl;
 
 /**
  * Breadcrumb
  */
-$breadcrumbAttributes = $templateSettings['breadcrumb'];
+$breadcrumbAttributes = $templateData['breadcrumb'];
 
 if (isset($breadcrumbAttributes['showTitle'])) {
     $breadcrumbAttributes['showTitle'] = $breadcrumbAttributes['showTitle'] === 'enable';
@@ -165,9 +165,9 @@ if (isset($breadcrumbAttributes['titleText'])) {
 
 $Breadcrumb = new QUI\Controls\Breadcrumb($breadcrumbAttributes);
 
-$templateSettings['BricksManager'] = $BricksManager;
-$templateSettings['Breadcrumb'] = $Breadcrumb;
-$templateSettings['MegaMenu'] = $MegaMenu;
+$templateData['BricksManager'] = $BricksManager;
+$templateData['Breadcrumb'] = $Breadcrumb;
+$templateData['MegaMenu'] = $MegaMenu;
 
 /**
  * body class
@@ -202,17 +202,11 @@ switch ($Template->getLayoutType()) {
         break;
 }
 
-$templateSettings['colorMode'] = QUI\TemplatePresentation\ColorMode::getSettings($Project);
-$templateSettings['bodyClass'] = $bodyClass;
-$templateSettings['startPage'] = $startPage;
-$templateSettings['Site'] = $Site;
+$templateData['colorMode'] = QUI\TemplatePresentation\ColorMode::getSettings($Project);
+$templateData['bodyClass'] = $bodyClass;
+$templateData['startPage'] = $startPage;
+$templateData['Site'] = $Site;
 
-/**
- * Own object container for template settings
- * Smarty example: {$Template->getAttribute('TemplateSetting')->getAttribute('navPos')}
- */
-$Setting = new \QUI\QDOM();
-$Setting->setAttributes($templateSettings);
-$Template->setAttribute('TemplateSetting', $Setting);
-
-$Engine->assign($templateSettings);
+$TemplateData = new \QUI\QDOM();
+$TemplateData->setAttributes($templateData);
+$Template->setAttribute('TemplateData', $TemplateData);

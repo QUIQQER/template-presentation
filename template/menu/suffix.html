@@ -1,29 +1,31 @@
-{assign var=Setting value=$Template->getAttribute('TemplateSetting')}
-{assign var=socialData value=$Setting->getAttribute('socialData')}
-{assign var=showSocial value=$Setting->getAttribute('showSocialInMenu')}
-{assign var=searchData value=$Setting->getAttribute('searchData')}
-{assign var=showLangSelect value=$Setting->getAttribute('showLangSelectNav')}
-{assign var=colorMode value=$Setting->getAttribute('colorMode')}
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=socialData value=$TemplateData->getAttribute('socialData')}
+{assign var=LangSelect value=$TemplateData->getAttribute('LangSelectControl')}
+{assign var=Site value=$TemplateData->getAttribute('Site')}
+{assign var=showSocial value=$TemplateData->getAttribute('showSocialInMenu')}
+{assign var=searchData value=$TemplateData->getAttribute('searchData')}
+{assign var=showLangSelect value=$TemplateData->getAttribute('showLangSelectNav')}
+{assign var=colorMode value=$TemplateData->getAttribute('colorMode')}
 
-{assign var=BricksManager value=$Setting->getAttribute('BricksManager')}
+{assign var=BricksManager value=$TemplateData->getAttribute('BricksManager')}
 {assign var=navActionBricks value=$BricksManager->getBricksByArea('navAction', $Site)}
 
 <div class="header-bar__suffix hide-on-mobile">
     {if $showSocial && $socialData}
         <div class="header-bar__social">
-            {fetch template="template/social.html" socialData=$socialData Site=$Site Template=$Template}
+            {fetch template="template/social.html" Template=$Template}
         </div>
     {/if}
 
     {if $searchData.searchType === 'input' || $searchData.searchType === 'inputAndIcon'}
         <div class="header-bar__search">
-            {fetch template="template/menu/search.html" Site=$Site Template=$Template}
+            {fetch template="template/menu/search.html" Template=$Template}
         </div>
     {/if}
 
-    {if $showLangSelect && $Setting->getAttribute('LangSelectControl')}
+    {if $showLangSelect && $LangSelect}
         <div class="header-bar__langSwitch">
-            {$Setting->getAttribute('LangSelectControl')->create()}
+            {$LangSelect->create()}
         </div>
     {/if}
 

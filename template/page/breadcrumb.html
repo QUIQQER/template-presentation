@@ -1,7 +1,7 @@
-{assign var=Setting value=$Template->getAttribute('TemplateSetting')}
-{assign var=showBreadcrumb value=$Setting->getAttribute('showBreadcrumb')}
-{assign var=Breadcrumb value=$Setting->getAttribute('Breadcrumb')}
-{assign var=breadcrumbAppearance value=$Setting->getAttribute('breadcrumbAppearance')}
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=showBreadcrumb value=$TemplateData->getAttribute('showBreadcrumb')}
+{assign var=Breadcrumb value=$TemplateData->getAttribute('Breadcrumb')}
+{assign var=breadcrumbAppearance value=$TemplateData->getAttribute('breadcrumbAppearance')}
 
 {if $showBreadcrumb && $Breadcrumb}
 <div class="template-breadcrumb template-breadcrumb--appearance-{$breadcrumbAppearance|escape:'html'}">

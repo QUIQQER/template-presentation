@@ -1,5 +1,6 @@
 {template_event name="quiqqer::template::body::footer::before" Template=$Template}
-{assign var=footerBackground value=$Template->getAttribute('TemplateSetting')->getAttribute('footerBackground')}
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=footerBackground value=$TemplateData->getAttribute('footerBackground')}
 <footer class="page-footer clear-fix {if empty($footer)}no-footer-bricks{/if}"
         style="--_q-controlConf-footer-image-fit: {$footerBackground.fit|escape:'html'}; --_q-controlConf-footer-image-position: {$footerBackground.position|escape:'html'};">
     <div class="page-footer__background" aria-hidden="true">
@@ -10,11 +11,11 @@
 
     {template_event name="quiqqer::template::body::footer::start" Template=$Template}
 
-    {fetch template="template/footer/bricks.html" Site=$Site Template=$Template}
+    {fetch template="template/footer/bricks.html" Template=$Template}
 
-    {fetch template="template/footer/footerBar.html" Site=$Site Template=$Template}
+    {fetch template="template/footer/footerBar.html" Template=$Template}
 
-    {fetch template="template/toTopBar.html" Site=$Site Template=$Template}
+    {fetch template="template/toTopBar.html" Template=$Template}
 
     {template_event name="quiqqer::template::body::footer::end" Template=$Template}
 </footer>

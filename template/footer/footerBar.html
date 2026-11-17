@@ -1,8 +1,8 @@
-{assign var=Setting value=$Template->getAttribute('TemplateSetting')}
-{assign var=socialData value=$Setting->getAttribute('socialData')}
-{assign var=showSocial value=$Setting->getAttribute('showSocialInFooter')}
-{assign var=LangSelectFooter value=$Setting->getAttribute('LangSelectFooterControl')}
-{assign var=colorMode value=$Setting->getAttribute('colorMode')}
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=socialData value=$TemplateData->getAttribute('socialData')}
+{assign var=showSocial value=$TemplateData->getAttribute('showSocialInFooter')}
+{assign var=LangSelectFooter value=$TemplateData->getAttribute('LangSelectFooterControl')}
+{assign var=colorMode value=$TemplateData->getAttribute('colorMode')}
 
 <div class="page-footer__bar" data-nosnippet="true">
     <div class="grid-container page-footer__barInner">
@@ -19,7 +19,7 @@
 
         {if $showSocial && $socialData}
             <div class="page-footer__social">
-                {fetch template="template/social.html" socialData=$socialData Site=$Site Template=$Template}
+                {fetch template="template/social.html" Template=$Template}
             </div>
         {/if}
 

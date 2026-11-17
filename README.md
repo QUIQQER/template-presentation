@@ -46,6 +46,9 @@ Installation
 
 The package name is: quiqqer/template-presentation
 
+See the [v7 upgrade guide](https://dev.quiqqer.com/quiqqer/template-presentation/-/wikis/Upgrade-v7)
+when upgrading an existing installation or adapting a child template.
+
 
 Contribute
 ----------
@@ -124,7 +127,8 @@ Include the switch in template code where you need it. Render it only when
 visitors may change the appearance:
 
 ```smarty
-{assign var=colorMode value=$Template->getAttribute('TemplateSetting')->getAttribute('colorMode')}
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=colorMode value=$TemplateData->getAttribute('colorMode')}
 {if $colorMode.allowVisitor}
     {fetch template="template/colorModeSwitch.html" view="dropdown" mode=$colorMode.defaultMode}
 {/if}

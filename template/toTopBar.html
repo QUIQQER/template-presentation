@@ -1,8 +1,8 @@
-{assign var=Setting value=$Template->getAttribute('TemplateSetting')}
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=showToTopBar value=$TemplateData->getAttribute('showToTopBar')}
+{assign var=toTopStyle value=$TemplateData->getAttribute('toTopBarStyle')}
 
-{if $Setting->getAttribute('showToTopBar')}
-    {assign var=toTopStyle value=$Setting->getAttribute('toTopBarStyle')}
-
+{if $showToTopBar}
     {assign var=toTopIcon value="fa-arrow-up"}
     {if $toTopStyle == 'badge' || $toTopStyle == 'stacked'}
         {assign var=toTopIcon value="fa-chevron-up"}

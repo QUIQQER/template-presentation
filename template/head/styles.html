@@ -1,4 +1,5 @@
-{assign var=Settings value=$Template->getAttribute('TemplateSetting')}
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=includeDemoCss value=$TemplateData->getAttribute('includeDemoCss')}
 
 {fontawesome}
 {unsemantic}
@@ -8,6 +9,6 @@
 <link as="font" crossorigin type="font/woff2" rel="preload" href="{$Template->getTemplateUrl('bin/fonts/open-sans-v15-latin-700.woff2')}" />
 <link href="{$Template->getTemplateUrl('bin/css/main.css')}" rel="stylesheet" type="text/css"/>
 
-{if $Settings->getAttribute('includeDemoCss')}
+{if $includeDemoCss}
     <link href="{$Template->getTemplateUrl('bin/css/demo.css')}" rel="stylesheet" type="text/css"/>
 {/if}
