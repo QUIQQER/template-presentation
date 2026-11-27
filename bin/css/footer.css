@@ -45,6 +45,11 @@
     object-position: var(--_footer-image-position);
 }
 
+.page-footer-container > .grid-children {
+    display: flow-root;
+    overflow: clip;
+}
+
 .page-footer-brick {
     margin-top: var(--qui-tpl-spacing--top);
     margin-bottom: var(--qui-tpl-spacing--bottom);
