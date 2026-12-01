@@ -9,10 +9,13 @@
 /**
  * Header bar
  */
-.header-bar:not(.header-bar--style-none) {
-    /* control MegaMenu */
+.header-bar:not(.header-bar--style-none),
+.header-bar:not(.header-bar--style-none) ~ .body-container .template-breadcrumb-slot--after-menu {
     --qui-megaMenu-link-color: var(--qui-nav-link-color);
     --qui-megaMenu-link-color--hover: var(--qui-nav-link-color--hover);
+}
+
+.header-bar:not(.header-bar--style-none) {
     --qui-megaMenu-link-bgColor--hover: var(--qui-nav-link-bgColor--hover);
 
     /* template */
@@ -53,14 +56,32 @@
     height: 100%;
 }
 
-.header-displayed .header-bar--position-fix,
-.header-displayed .header-bar--position-autoHide {
-    margin-bottom: calc(-1 * var(--qui-nav-height));
+.header-bar--style-pill,
+.header-bar--style-pill ~ .body-container {
+    --_nav-overlay-height: calc(var(--qui-nav-height) + var(--qui-nav-style--pill-topMargin));
 }
 
-.header-displayed .header-bar--position-fix.header-bar--style-pill,
-.header-displayed .header-bar--position-autoHide.header-bar--style-pill {
-    margin-bottom: calc(-1 * (var(--qui-nav-height) + var(--qui-nav-style--pill-topMargin)));
+.header-displayed .header-bar--position-fix,
+.header-displayed .header-bar--position-autoHide,
+.header-bar--initial-transparent {
+    margin-bottom: calc(-1 * var(--_nav-overlay-height, var(--qui-nav-height)));
+}
+
+/* The breadcrumb scrolls with the hero, below the overlapping navigation. */
+.header-displayed :is(.header-bar--position-fix, .header-bar--position-autoHide, .header-bar--initial-transparent)
+    ~ .body-container .template-breadcrumb-slot--after-menu {
+    position: relative;
+    top: var(--_nav-overlay-height, var(--qui-nav-height));
+    height: 0;
+    z-index: 2;
+    display: flow-root;
+
+    /* Transparent breadcrumb styles share the foreground of the menu above the same image. */
+    & :is(.template-breadcrumb--appearance-none, .template-breadcrumb--appearance-default,
+          .template-breadcrumb--appearance-pill-border) {
+        color: var(--qui-megaMenu-link-color, var(--qui-colors-body));
+        --qui-colors-link--hover: var(--qui-megaMenu-link-color--hover, var(--qui-colors-gray-950));
+    }
 }
 
 /**
@@ -75,18 +96,13 @@
     }
 }
 
-.header-bar--initial-transparent {
-    margin-bottom: calc(-1 * var(--qui-nav-height));
-}
-
-.header-bar--initial-transparent.header-bar--style-pill {
-    margin-bottom: calc(-1 * (var(--qui-nav-height) + var(--qui-nav-style--pill-topMargin)));
+.header-bar--initial-transparent:not(.header-bar--scrolled),
+.header-bar--initial-transparent:not(.header-bar--scrolled) ~ .body-container .template-breadcrumb-slot--after-menu {
+    --qui-nav-link-color: var(--qui-nav-initialTransparent-link-color);
+    --qui-nav-link-color--hover: var(--qui-nav-initialTransparent-link-color--hover);
 }
 
 .header-bar--initial-transparent:not(.header-bar--scrolled) {
-    /* control MegaMenu */
-    --qui-nav-link-color: var(--qui-nav-initialTransparent-link-color);
-    --qui-nav-link-color--hover: var(--qui-nav-initialTransparent-link-color--hover);
     --qui-nav-link-bgColor--hover: var(--qui-nav-initialTransparent-link-bgColor--hover);
 
     /* template */

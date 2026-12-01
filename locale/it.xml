@@ -409,6 +409,36 @@
         <locale name="showBreadcrumb.text">
             <it><![CDATA[In quali pagine deve essere mostrato il percorso di navigazione?]]></it>
         </locale>
+        <locale name="breadcrumb.visibility">
+            <it><![CDATA[Mostra il percorso di navigazione]]></it>
+        </locale>
+        <locale name="breadcrumb.inherit">
+            <it><![CDATA[Eredita impostazione]]></it>
+        </locale>
+        <locale name="breadcrumb.visibility.show">
+            <it><![CDATA[Mostra solo su questa pagina]]></it>
+        </locale>
+        <locale name="breadcrumb.visibility.showBranch">
+            <it><![CDATA[Mostra su questa pagina e su tutte le sottopagine]]></it>
+        </locale>
+        <locale name="breadcrumb.visibility.showDescendants">
+            <it><![CDATA[Mostra solo sulle sottopagine]]></it>
+        </locale>
+        <locale name="breadcrumb.visibility.hideBranch">
+            <it><![CDATA[Nascondi su questa pagina e su tutte le sottopagine]]></it>
+        </locale>
+        <locale name="breadcrumb.position">
+            <it><![CDATA[Posizione del percorso di navigazione]]></it>
+        </locale>
+        <locale name="breadcrumb.position.inheritance">
+            <it><![CDATA[Vale anche per le sottopagine finché non viene scelta una posizione diversa.]]></it>
+        </locale>
+        <locale name="breadcrumb.position.afterMenu">
+            <it><![CDATA[Dopo il menu]]></it>
+        </locale>
+        <locale name="breadcrumb.position.afterHeader">
+            <it><![CDATA[Dopo l’intestazione della pagina]]></it>
+        </locale>
         <locale name="templatePresentation.settings.breadcrumb.showTitle.text">
             <it><![CDATA[Mostra il titolo]]></it>
         </locale>

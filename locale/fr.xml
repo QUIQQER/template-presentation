@@ -409,6 +409,36 @@
         <locale name="showBreadcrumb.text">
             <fr><![CDATA[Sur quelles pages le fil d'Ariane doit-il être affiché ?]]></fr>
         </locale>
+        <locale name="breadcrumb.visibility">
+            <fr><![CDATA[Afficher le fil d’Ariane]]></fr>
+        </locale>
+        <locale name="breadcrumb.inherit">
+            <fr><![CDATA[Hériter du réglage]]></fr>
+        </locale>
+        <locale name="breadcrumb.visibility.show">
+            <fr><![CDATA[Afficher sur cette page uniquement]]></fr>
+        </locale>
+        <locale name="breadcrumb.visibility.showBranch">
+            <fr><![CDATA[Afficher sur cette page et toutes ses sous-pages]]></fr>
+        </locale>
+        <locale name="breadcrumb.visibility.showDescendants">
+            <fr><![CDATA[Afficher uniquement sur les sous-pages]]></fr>
+        </locale>
+        <locale name="breadcrumb.visibility.hideBranch">
+            <fr><![CDATA[Masquer sur cette page et toutes ses sous-pages]]></fr>
+        </locale>
+        <locale name="breadcrumb.position">
+            <fr><![CDATA[Position du fil d’Ariane]]></fr>
+        </locale>
+        <locale name="breadcrumb.position.inheritance">
+            <fr><![CDATA[Ce réglage s’applique aux sous-pages jusqu’à ce qu’une autre position y soit choisie.]]></fr>
+        </locale>
+        <locale name="breadcrumb.position.afterMenu">
+            <fr><![CDATA[Après le menu]]></fr>
+        </locale>
+        <locale name="breadcrumb.position.afterHeader">
+            <fr><![CDATA[Après l’en-tête de page]]></fr>
+        </locale>
         <locale name="templatePresentation.settings.breadcrumb.showTitle.text">
             <fr><![CDATA[Afficher le titre]]></fr>
         </locale>

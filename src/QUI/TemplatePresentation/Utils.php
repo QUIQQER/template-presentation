@@ -69,6 +69,10 @@ class Utils
                 $showBreadcrumb = $Project->getConfig('templatePresentation.settings.showBreadcrumbNoSidebar');
                 break;
 
+            case 'layout/fullWidth':
+                $showBreadcrumb = $Project->getConfig('templatePresentation.settings.showBreadcrumbFullWidth');
+                break;
+
             case 'layout/noSidebarSmall':
                 $showHeader = $Project->getConfig('templatePresentation.settings.showHeaderNoSidebarSmall');
                 $showBreadcrumb = $Project->getConfig('templatePresentation.settings.showBreadcrumbNoSidebarSmall');
@@ -379,6 +383,7 @@ class Utils
         $config += [
             'showHeader' => $showHeader,
             'showBreadcrumb' => $showBreadcrumb,
+            'breadcrumbPosition' => $Project->getConfig('templatePresentation.settings.breadcrumb.position'),
             'breadcrumb' => $breadcrumb,
             'cssVariables' => $cssVariables,
             'typeClass' => 'type-' . str_replace(['/', ':'], '-', $Site->getAttribute('type')),

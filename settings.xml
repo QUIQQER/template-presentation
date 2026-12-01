@@ -229,6 +229,14 @@
                         <type><![CDATA[bool]]></type>
                         <defaultvalue>0</defaultvalue>
                     </conf>
+                    <conf name="showBreadcrumbFullWidth">
+                        <type>bool</type>
+                        <defaultvalue>0</defaultvalue>
+                    </conf>
+                    <conf name="breadcrumb.position">
+                        <type>string</type>
+                        <defaultvalue>afterMenu</defaultvalue>
+                    </conf>
                     <conf name="breadcrumb.showTitle">
                         <type><![CDATA[string]]></type>
                     </conf>
@@ -1461,6 +1469,23 @@
                                     />
                                 </text>
                             </input>
+
+                            <input conf="templatePresentation.settings.showBreadcrumbFullWidth" type="checkbox">
+                                <text>
+                                    <locale group="quiqqer/template-presentation" var="admin.layout.fullWidth"/>
+                                </text>
+                            </input>
+                            <select conf="templatePresentation.settings.breadcrumb.position">
+                                <text>
+                                    <locale group="quiqqer/template-presentation" var="breadcrumb.position"/>
+                                </text>
+                                <option value="afterMenu">
+                                    <locale group="quiqqer/template-presentation" var="breadcrumb.position.afterMenu"/>
+                                </option>
+                                <option value="afterHeader">
+                                    <locale group="quiqqer/template-presentation" var="breadcrumb.position.afterHeader"/>
+                                </option>
+                            </select>
 
                             <select conf="templatePresentation.settings.breadcrumb.showTitle">
                                 <text>

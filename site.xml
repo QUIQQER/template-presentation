@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<quiqqer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/site.xsd">
 <site>
     <!-- global attributes -->
     <attributes>
+        <attribute default="inherit">templatePresentation.breadcrumb.visibility</attribute>
+        <attribute default="inherit">templatePresentation.breadcrumb.position</attribute>
         <attribute>templatePresentation.showHeader</attribute>
         <attribute>templatePresentation.showTitle</attribute>
         <attribute>templatePresentation.showShort</attribute>
@@ -26,6 +30,45 @@
                     <locale group="quiqqer/template-presentation"
                             var="templatePresentation.siteSettings"/>
                 </title>
+
+                <select conf="templatePresentation.breadcrumb.visibility">
+                    <text>
+                        <locale group="quiqqer/template-presentation" var="breadcrumb.visibility"/>
+                    </text>
+                    <option value="inherit">
+                        <locale group="quiqqer/template-presentation" var="breadcrumb.inherit"/>
+                    </option>
+                    <option value="show">
+                        <locale group="quiqqer/template-presentation" var="breadcrumb.visibility.show"/>
+                    </option>
+                    <option value="showBranch">
+                        <locale group="quiqqer/template-presentation" var="breadcrumb.visibility.showBranch"/>
+                    </option>
+                    <option value="showDescendants">
+                        <locale group="quiqqer/template-presentation" var="breadcrumb.visibility.showDescendants"/>
+                    </option>
+                    <option value="hideBranch">
+                        <locale group="quiqqer/template-presentation" var="breadcrumb.visibility.hideBranch"/>
+                    </option>
+                </select>
+
+                <select conf="templatePresentation.breadcrumb.position">
+                    <text>
+                        <locale group="quiqqer/template-presentation" var="breadcrumb.position"/>
+                    </text>
+                    <description>
+                        <locale group="quiqqer/template-presentation" var="breadcrumb.position.inheritance"/>
+                    </description>
+                    <option value="inherit">
+                        <locale group="quiqqer/template-presentation" var="breadcrumb.inherit"/>
+                    </option>
+                    <option value="afterMenu">
+                        <locale group="quiqqer/template-presentation" var="breadcrumb.position.afterMenu"/>
+                    </option>
+                    <option value="afterHeader">
+                        <locale group="quiqqer/template-presentation" var="breadcrumb.position.afterHeader"/>
+                    </option>
+                </select>
 
                 <!-- show header -->
                 <select conf="templatePresentation.showHeader">
@@ -195,10 +238,10 @@
                     </option>
                 </select>
 
-                <text>
+                <description>
                     <locale group="quiqqer/template-presentation"
                             var="templatePresentation.nav.initialTransparent.desc"/>
-                </text>
+                </description>
 
                 <input conf="templatePresentation.nav.scrollOffset" type="number">
                     <text>
@@ -316,3 +359,4 @@
     </layouts>
 
 </site>
+</quiqqer>

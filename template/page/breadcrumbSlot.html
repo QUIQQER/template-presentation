@@ -1,0 +1,8 @@
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{if $TemplateData->getAttribute('showBreadcrumb') && $TemplateData->getAttribute('Breadcrumb')}
+    {if $afterMenu}<div class="template-breadcrumb-slot--after-menu">{/if}
+    {template_event name="quiqqer::template::body::beforeBreadcrumb" Template=$Template}
+    {fetch template="template/page/breadcrumb.html" Template=$Template}
+    {template_event name="quiqqer::template::body::afterBreadcrumb" Template=$Template}
+    {if $afterMenu}</div>{/if}
+{/if}

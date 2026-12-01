@@ -409,6 +409,36 @@
         <locale name="showBreadcrumb.text">
             <pt><![CDATA[Em que páginas deve ser apresentado o caminho de navegação?]]></pt>
         </locale>
+        <locale name="breadcrumb.visibility">
+            <pt><![CDATA[Mostrar o caminho de navegação]]></pt>
+        </locale>
+        <locale name="breadcrumb.inherit">
+            <pt><![CDATA[Herdar a configuração]]></pt>
+        </locale>
+        <locale name="breadcrumb.visibility.show">
+            <pt><![CDATA[Mostrar apenas nesta página]]></pt>
+        </locale>
+        <locale name="breadcrumb.visibility.showBranch">
+            <pt><![CDATA[Mostrar nesta página e em todas as subpáginas]]></pt>
+        </locale>
+        <locale name="breadcrumb.visibility.showDescendants">
+            <pt><![CDATA[Mostrar apenas nas subpáginas]]></pt>
+        </locale>
+        <locale name="breadcrumb.visibility.hideBranch">
+            <pt><![CDATA[Ocultar nesta página e em todas as subpáginas]]></pt>
+        </locale>
+        <locale name="breadcrumb.position">
+            <pt><![CDATA[Posição do caminho de navegação]]></pt>
+        </locale>
+        <locale name="breadcrumb.position.inheritance">
+            <pt><![CDATA[Aplica-se também às subpáginas até ser escolhida outra posição numa delas.]]></pt>
+        </locale>
+        <locale name="breadcrumb.position.afterMenu">
+            <pt><![CDATA[Depois do menu]]></pt>
+        </locale>
+        <locale name="breadcrumb.position.afterHeader">
+            <pt><![CDATA[Depois do cabeçalho da página]]></pt>
+        </locale>
         <locale name="templatePresentation.settings.breadcrumb.showTitle.text">
             <pt><![CDATA[Mostrar título]]></pt>
         </locale>

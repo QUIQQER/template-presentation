@@ -417,6 +417,36 @@
         <locale name="showBreadcrumb.text">
             <de><![CDATA[Auf welchen Seiten soll eine Brotkrumennavigation angezeigt werden?]]></de>
         </locale>
+        <locale name="breadcrumb.visibility">
+            <de><![CDATA[Breadcrumb anzeigen]]></de>
+        </locale>
+        <locale name="breadcrumb.inherit">
+            <de><![CDATA[Vorgabe übernehmen]]></de>
+        </locale>
+        <locale name="breadcrumb.visibility.show">
+            <de><![CDATA[Nur auf dieser Seite anzeigen]]></de>
+        </locale>
+        <locale name="breadcrumb.visibility.showBranch">
+            <de><![CDATA[Auf dieser Seite und allen Unterseiten anzeigen]]></de>
+        </locale>
+        <locale name="breadcrumb.visibility.showDescendants">
+            <de><![CDATA[Nur auf Unterseiten anzeigen]]></de>
+        </locale>
+        <locale name="breadcrumb.visibility.hideBranch">
+            <de><![CDATA[Auf dieser Seite und allen Unterseiten ausblenden]]></de>
+        </locale>
+        <locale name="breadcrumb.position">
+            <de><![CDATA[Position der Breadcrumb]]></de>
+        </locale>
+        <locale name="breadcrumb.position.inheritance">
+            <de><![CDATA[Gilt auch für Unterseiten, bis dort eine eigene Position gewählt wird.]]></de>
+        </locale>
+        <locale name="breadcrumb.position.afterMenu">
+            <de><![CDATA[Nach dem Menü]]></de>
+        </locale>
+        <locale name="breadcrumb.position.afterHeader">
+            <de><![CDATA[Nach dem Kopfbereich]]></de>
+        </locale>
         <locale name="templatePresentation.settings.breadcrumb.showTitle.text">
             <de><![CDATA[Titel anzeigen]]></de>
         </locale>

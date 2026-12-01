@@ -7,7 +7,7 @@ $Locale = QUI::getLocale();
  */
 $headerArea = false;
 $BricksManager = \QUI\Bricks\Manager::init();
-if (count($BricksManager->getBricksByArea('header', $Site)) > 0) {
+if ($Template->getLayoutType() === 'layout/startPage' && $BricksManager->getBricksByArea('header', $Site)) {
     $headerArea = true;
 }
 
@@ -142,6 +142,16 @@ $templateData['LangSelectFooterControl'] = $LangSelectFooterControl;
 /**
  * Breadcrumb
  */
+// Resolve branch rules for the current route outside the per-site configuration cache.
+$breadcrumbSettings = QUI\TemplatePresentation\BreadcrumbSettings::resolve(
+    $Site,
+    QUI::getRewrite()->getPath(),
+    (bool)$templateData['showBreadcrumb'],
+    $templateData['breadcrumbPosition'] ?? null
+);
+$templateData['showBreadcrumb'] = $breadcrumbSettings['visible'];
+$templateData['breadcrumbPosition'] = $breadcrumbSettings['position'];
+
 $breadcrumbAttributes = $templateData['breadcrumb'];
 
 if (isset($breadcrumbAttributes['showTitle'])) {

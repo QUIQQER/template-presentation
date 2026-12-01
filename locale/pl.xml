@@ -409,6 +409,36 @@
         <locale name="showBreadcrumb.text">
             <pl><![CDATA[Na których stronach ma być wyświetlana ścieżka nawigacji?]]></pl>
         </locale>
+        <locale name="breadcrumb.visibility">
+            <pl><![CDATA[Wyświetlanie ścieżki nawigacji]]></pl>
+        </locale>
+        <locale name="breadcrumb.inherit">
+            <pl><![CDATA[Odziedzicz ustawienie]]></pl>
+        </locale>
+        <locale name="breadcrumb.visibility.show">
+            <pl><![CDATA[Pokaż tylko na tej stronie]]></pl>
+        </locale>
+        <locale name="breadcrumb.visibility.showBranch">
+            <pl><![CDATA[Pokaż na tej stronie i wszystkich jej podstronach]]></pl>
+        </locale>
+        <locale name="breadcrumb.visibility.showDescendants">
+            <pl><![CDATA[Pokaż tylko na podstronach]]></pl>
+        </locale>
+        <locale name="breadcrumb.visibility.hideBranch">
+            <pl><![CDATA[Ukryj na tej stronie i wszystkich jej podstronach]]></pl>
+        </locale>
+        <locale name="breadcrumb.position">
+            <pl><![CDATA[Położenie ścieżki nawigacji]]></pl>
+        </locale>
+        <locale name="breadcrumb.position.inheritance">
+            <pl><![CDATA[Dotyczy również podstron, dopóki nie zostanie na nich wybrane inne położenie.]]></pl>
+        </locale>
+        <locale name="breadcrumb.position.afterMenu">
+            <pl><![CDATA[Po menu]]></pl>
+        </locale>
+        <locale name="breadcrumb.position.afterHeader">
+            <pl><![CDATA[Po nagłówku strony]]></pl>
+        </locale>
         <locale name="templatePresentation.settings.breadcrumb.showTitle.text">
             <pl><![CDATA[Pokaż tytuł]]></pl>
         </locale>

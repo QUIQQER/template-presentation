@@ -417,6 +417,36 @@
         <locale name="showBreadcrumb.text">
             <en><![CDATA[On which pages should breadcrumb navigation be displayed?]]></en>
         </locale>
+        <locale name="breadcrumb.visibility">
+            <en><![CDATA[Show breadcrumb]]></en>
+        </locale>
+        <locale name="breadcrumb.inherit">
+            <en><![CDATA[Inherit setting]]></en>
+        </locale>
+        <locale name="breadcrumb.visibility.show">
+            <en><![CDATA[Show on this page only]]></en>
+        </locale>
+        <locale name="breadcrumb.visibility.showBranch">
+            <en><![CDATA[Show on this page and all descendants]]></en>
+        </locale>
+        <locale name="breadcrumb.visibility.showDescendants">
+            <en><![CDATA[Show on descendants only]]></en>
+        </locale>
+        <locale name="breadcrumb.visibility.hideBranch">
+            <en><![CDATA[Hide on this page and all descendants]]></en>
+        </locale>
+        <locale name="breadcrumb.position">
+            <en><![CDATA[Breadcrumb position]]></en>
+        </locale>
+        <locale name="breadcrumb.position.inheritance">
+            <en><![CDATA[Applies to descendant pages until a different position is selected there.]]></en>
+        </locale>
+        <locale name="breadcrumb.position.afterMenu">
+            <en><![CDATA[After the menu]]></en>
+        </locale>
+        <locale name="breadcrumb.position.afterHeader">
+            <en><![CDATA[After the page header]]></en>
+        </locale>
         <locale name="templatePresentation.settings.breadcrumb.showTitle.text">
             <en><![CDATA[Show title]]></en>
         </locale>
