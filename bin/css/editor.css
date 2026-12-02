@@ -1,11 +1,19 @@
 body {
-    background: #fff;
     padding: 10px;
 }
 
 body.main-content {
     margin-top: 0;
     margin-bottom: 0;
+}
+
+/* The editor keeps the original table markup without frontend scroll wrappers. */
+@scope (.default-content) to ([data-brickid]) {
+    table:where(:not(.template-table-scroll > table)) {
+        display: block;
+        width: fit-content;
+        overflow-x: auto;
+    }
 }
 
 .content-message-information, .content-message-attention, .content-message-error, .content-message-success {

@@ -5,12 +5,12 @@
 /* Unstyled list */
 .list-unstyled {
     list-style: none;
-    padding-left: 0;
-    margin-bottom: 0;
+    padding-inline-start: 0;
+    margin-block-end: 0;
 }
 
 .list-unstyled li {
-    padding-left: 0;
+    padding-inline-start: 0;
 }
 
 /* text style */
@@ -70,7 +70,7 @@
 
 /**
  * Headings
- * Keep in sync with the h1-h6 block in ../typography.css
+ * Keep font styles in sync with the h1-h6 block in ../typography.css
  */
 .h1, .h2, .h3, .h4, .h5, .h6 {
     color: var(--qui-colors-heading);

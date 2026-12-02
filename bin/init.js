@@ -274,7 +274,7 @@ whenQuiLoaded().then(() => {
     const defaultScrollOffset = window.SCROLL_OFFSET ? window.SCROLL_OFFSET : 0;
     const contentTableScrollEnabled = typeof CONTENT_TABLE_SCROLL !== 'undefined' && CONTENT_TABLE_SCROLL === 1;
     const scrollableMaskTolerance = 1;
-    const generatedTableWrappers = new WeakSet();
+    const wrappersWithAutomaticTabIndex = new WeakSet();
     const toTopShowOffset = 300;
     let scrollOffset = defaultScrollOffset;
     const reducedMotionMediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -386,7 +386,6 @@ whenQuiLoaded().then(() => {
             const wrapper = document.createElement('div');
 
             wrapper.className = 'template-table-scroll';
-            generatedTableWrappers.add(wrapper);
 
             table.parentNode.insertBefore(wrapper, table);
             wrapper.appendChild(table);
@@ -399,7 +398,7 @@ whenQuiLoaded().then(() => {
         const isAtEnd = wrapper.scrollLeft + wrapper.clientWidth >=
             wrapper.scrollWidth - scrollableMaskTolerance;
 
-        if (generatedTableWrappers.has(wrapper)) {
+        if (wrappersWithAutomaticTabIndex.has(wrapper)) {
             wrapper.tabIndex = hasOverflow ? 0 : -1;
         }
 
@@ -431,6 +430,10 @@ whenQuiLoaded().then(() => {
         }) : null;
 
         wrappers.forEach(wrapper => {
+            if (!wrapper.hasAttribute('tabindex')) {
+                wrappersWithAutomaticTabIndex.add(wrapper);
+            }
+
             updateScrollableMask(wrapper);
 
             wrapper.addEventListener('scroll', function () {
