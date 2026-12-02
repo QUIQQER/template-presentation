@@ -274,6 +274,7 @@ whenQuiLoaded().then(() => {
     const defaultScrollOffset = window.SCROLL_OFFSET ? window.SCROLL_OFFSET : 0;
     const contentTableScrollEnabled = typeof CONTENT_TABLE_SCROLL !== 'undefined' && CONTENT_TABLE_SCROLL === 1;
     const scrollableMaskTolerance = 1;
+    const generatedTableWrappers = new WeakSet();
     const toTopShowOffset = 300;
     let scrollOffset = defaultScrollOffset;
     const reducedMotionMediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -363,6 +364,10 @@ whenQuiLoaded().then(() => {
         }
     }
 
+    function isInEditorialContent(element) {
+        return element.closest('.default-content, [data-brickid]')?.classList.contains('default-content') === true;
+    }
+
     function wrapDefaultContentTables() {
         if (!contentTableScrollEnabled) {
             return;
@@ -370,6 +375,7 @@ whenQuiLoaded().then(() => {
 
         document.querySelectorAll('.default-content table').forEach(table => {
             if (
+                !isInEditorialContent(table) ||
                 table.classList.contains('no-table-scroll') ||
                 table.getAttribute('data-qui-disable-table-scroll') === '1' ||
                 table.closest('.template-table-scroll')
@@ -380,6 +386,7 @@ whenQuiLoaded().then(() => {
             const wrapper = document.createElement('div');
 
             wrapper.className = 'template-table-scroll';
+            generatedTableWrappers.add(wrapper);
 
             table.parentNode.insertBefore(wrapper, table);
             wrapper.appendChild(table);
@@ -392,6 +399,10 @@ whenQuiLoaded().then(() => {
         const isAtEnd = wrapper.scrollLeft + wrapper.clientWidth >=
             wrapper.scrollWidth - scrollableMaskTolerance;
 
+        if (generatedTableWrappers.has(wrapper)) {
+            wrapper.tabIndex = hasOverflow ? 0 : -1;
+        }
+
         wrapper.style.setProperty('--scrollable-mask-start', hasOverflow && !isAtStart ? 'var(--scrollable-mask-size)' : '0px');
         wrapper.style.setProperty('--scrollable-mask-end', hasOverflow && !isAtEnd ? 'var(--scrollable-mask-size)' : '0px');
     }
@@ -401,7 +412,8 @@ whenQuiLoaded().then(() => {
             return;
         }
 
-        const wrappers = document.querySelectorAll('.default-content .template-table-scroll');
+        const wrappers = Array.from(document.querySelectorAll('.default-content .template-table-scroll'))
+            .filter(isInEditorialContent);
         const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(entries => {
             entries.forEach(entry => {
                 if (entry.target.classList.contains('template-table-scroll')) {

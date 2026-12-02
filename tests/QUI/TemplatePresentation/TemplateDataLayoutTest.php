@@ -53,6 +53,7 @@ final class TemplateDataLayoutTest extends TestCase
         self::assertStringContainsString('Page title from the site', $output);
         self::assertStringContainsString('Page summary from the site', $output);
         self::assertStringContainsString('<p>Page content</p>', $output);
+        self::assertStringNotContainsString('default-content', $output, 'The site type owns its editorial fields.');
 
         $TemplateData->setAttribute('showHeader', true);
 

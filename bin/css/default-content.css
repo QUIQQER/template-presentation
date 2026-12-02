@@ -1,0 +1,31 @@
+/* Editorial fields can contain bricks with their own layout and rich text fields. */
+@scope (.default-content) to ([data-brickid]) {
+    :scope > h1:first-child,
+    section:first-child > h1:first-child {
+        margin-block-start: 0;
+    }
+
+    /* A chapter wrapped in a section has the same rhythm as a flat heading. */
+    * + section > :is(h1, h2, h3, h4, h5, h6):first-child {
+        margin-block-start: 1.5em;
+    }
+
+    * + figure,
+    figure + :where(p, ul, ol, blockquote, table, .template-table-scroll) {
+        margin-block-start: 1.5rem;
+    }
+
+    figure > :is(img, picture, video),
+    figure > picture > img {
+        vertical-align: bottom;
+    }
+
+    figcaption {
+        font-size: var(--qui-fs-sm);
+    }
+
+    figure > * + figcaption,
+    figure > figcaption + * {
+        margin-block-start: 0.375em;
+    }
+}

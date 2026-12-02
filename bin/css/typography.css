@@ -126,8 +126,9 @@ a:hover {
  * Code & blockquote
  */
 code {
-    background: var(--qui-colors-gray-25) none repeat scroll 0 0;
-    border: 2px solid var(--qui-colors-gray-50);
+    background-color: var(--qui-colors-surface-subtle);
+    border: 2px solid var(--qui-border-color);
+    color: var(--qui-colors-text);
     border-radius: 0.35em;
     font-family: "Courier New", monospace;
     font-size: 0.9em;
@@ -136,7 +137,7 @@ code {
 }
 
 blockquote {
-    border-left: 6px solid var(--qui-colors-gray-50);
+    border-left: 6px solid var(--qui-border-color);
     font-style: italic;
     margin: 0 0 2em;
     padding: 0.5em 0 0.5em 1.5em;
@@ -203,7 +204,6 @@ table {
 
     overflow-x: auto;
     overflow-y: hidden;
-    scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
     transition-duration: 0.2s;
@@ -230,8 +230,9 @@ table {
     }
 }
 
-.template-table-scroll::-webkit-scrollbar {
-    display: none;
+.template-table-scroll:focus-visible {
+    outline: 2px solid var(--qui-colors-focus-ring);
+    outline-offset: -2px;
 }
 
 tr {
