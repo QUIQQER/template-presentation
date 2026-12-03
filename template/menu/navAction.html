@@ -1,0 +1,10 @@
+{assign var=TemplateData value=$Template->getAttribute('TemplateData')}
+{assign var=BricksManager value=$TemplateData->getAttribute('BricksManager')}
+{assign var=navActionBricks value=$BricksManager->getBricksByArea('navAction', $TemplateData->getAttribute('Site'))}
+{if !empty($navActionBricks)}
+    <div class="tpl-brickArea-navAction megaMenu-hide-on-mobile hide-on-mobile">
+        {foreach $navActionBricks as $Brick}
+            {$Brick->create()}
+        {/foreach}
+    </div>
+{/if}

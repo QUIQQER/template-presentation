@@ -101,6 +101,20 @@ if (
 
 $MegaMenu = new QUI\Menu\MegaMenu($params);
 
+$accountPosition = $Project->getConfig('templatePresentation.settings.accountPosition');
+$templateData['Account'] = null;
+if ($accountPosition !== 'off' && class_exists(QUI\FrontendUsers\AccountMenu::class)) {
+    $templateData['Account'] = new QUI\FrontendUsers\Controls\UserIcon([
+        'Project' => $Project,
+        'menuClass' => 'header-bar__account-menu'
+    ]);
+    $templateData['Account']->addCSSFile(__DIR__ . '/bin/css/components/navigationAccount.css');
+    if ($accountPosition === 'beforeNavAction') {
+        // The shared MegaMenu cache must distinguish suffixes with and without the brick area.
+        $MegaMenu->setAttribute('accountBeforeNavAction', true);
+    }
+}
+
 $templateData['navigationLogos'] = QUI\TemplatePresentation\NavigationLogo::getImages(
     $Project,
     $Site,

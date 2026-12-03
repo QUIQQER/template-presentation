@@ -3,6 +3,18 @@
          xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
 <locales>
     <groups name="quiqqer/template-presentation" datatype="php">
+        <locale name="account.position" datatype="php" context="administration">
+            <en><![CDATA[Account icon in the navigation]]></en>
+        </locale>
+        <locale name="account.position.description" datatype="php" context="administration">
+            <en><![CDATA[The “Navigation action” area usually contains a single button for a key action, such as “Contact us”, “Request a quote” or “Book an appointment”. On desktop, the account icon can appear before or after this area. If the area is empty, both settings place the icon in the same spot. On mobile, the icon appears beside the menu button when enabled. Requires a version of Frontend Users that supports the account icon.]]></en>
+        </locale>
+        <locale name="account.position.beforeNavAction" datatype="php" context="administration">
+            <en><![CDATA[Before the action area]]></en>
+        </locale>
+        <locale name="account.position.navigation" datatype="php" context="administration">
+            <en><![CDATA[After the action area]]></en>
+        </locale>
         <locale name="colorMode.title">
             <en><![CDATA[Default appearance]]></en>
         </locale>

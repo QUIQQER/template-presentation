@@ -89,6 +89,10 @@
                         <type><![CDATA[string]]></type>
                         <defaultvalue>default</defaultvalue>
                     </conf>
+                    <conf name="accountPosition">
+                        <type>string</type>
+                        <defaultvalue>navigation</defaultvalue>
+                    </conf>
                     <conf name="navPos">
                         <type><![CDATA[string]]></type>
                         <defaultvalue>scroll</defaultvalue>
@@ -963,6 +967,13 @@
                             </select>
 
                             <!-- nav attachment -->
+                            <select conf="templatePresentation.settings.accountPosition">
+                                <text><locale group="quiqqer/template-presentation" var="account.position"/></text>
+                                <description><locale group="quiqqer/template-presentation" var="account.position.description"/></description>
+                                <option value="off"><locale group="quiqqer/template-presentation" var="colorModeSwitch.menu.off"/></option>
+                                <option value="beforeNavAction"><locale group="quiqqer/template-presentation" var="account.position.beforeNavAction"/></option>
+                                <option value="navigation" selected="selected"><locale group="quiqqer/template-presentation" var="account.position.navigation"/></option>
+                            </select>
                             <select conf="templatePresentation.settings.navPos">
                                 <text>
                                     <locale group="quiqqer/template-presentation"

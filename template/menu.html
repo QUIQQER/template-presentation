@@ -3,9 +3,10 @@
 {assign var=MegaMenu value=$TemplateData->getAttribute('MegaMenu')}
 {assign var=navStyle value=$TemplateData->getAttribute('navStyle')}
 {assign var=navPos value=$TemplateData->getAttribute('navPos')}
+{assign var=accountBeforeNavAction value=$MegaMenu->getAttribute('accountBeforeNavAction')}
 
 {assign var=t value=$MegaMenu->prependHTML({fetch template="template/menu/prefix.html" Template=$Template})}
-{assign var=t value=$MegaMenu->appendHTML({fetch template="template/menu/suffix.html" Template=$Template})}
+{assign var=t value=$MegaMenu->appendHTML({fetch template="template/menu/suffix.html" Template=$Template accountBeforeNavAction=$accountBeforeNavAction})}
 
 {assign var=navInitialTransparentClass value=''}
 {if $navInitialTransparent}
@@ -18,8 +19,52 @@
             <div class="header-bar-inner-nav" id="navigation">
                 {$MegaMenu->create()}
             </div>
+            {assign var=Account value=$TemplateData->getAttribute('Account')}
+            {if $Account}
+                <div class="header-bar__account" data-name="navigation-account">{$Account->create()}</div>
+                {if $accountBeforeNavAction}
+                    {fetch template="template/menu/navAction.html" Template=$Template}
+                {/if}
+            {/if}
         </div>
     </div>
+    {if $Account}
+    <script>
+        (function () {
+            'use strict';
+
+            const header = document.currentScript.parentElement;
+            const account = header.querySelector('[data-name="navigation-account"]');
+            const opener = header.querySelector('[data-name="quiqqer-menu-megaMenu-mobile-openerBtn"]');
+            if (!account || !opener) {
+                return;
+            }
+
+            const desktopParent = account.parentElement;
+            const afterAccount = account.nextElementSibling;
+            function positionAccount() {
+                const mobile = opener.getClientRects().length > 0;
+                const parent = mobile ? opener.parentElement : desktopParent;
+                if (account.parentElement === parent) {
+                    return;
+                }
+
+                const next = mobile ? opener : afterAccount;
+                if (parent.moveBefore) {
+                    parent.moveBefore(account, next);
+                } else {
+                    const focused = account.contains(document.activeElement) ? document.activeElement : null;
+                    parent.insertBefore(account, next);
+                    focused?.focus({ preventScroll: true });
+                }
+            }
+
+            // Follow the menu's configured breakpoint, including changes after the first render.
+            positionAccount();
+            new ResizeObserver(positionAccount).observe(opener);
+        })();
+    </script>
+    {/if}
     {if $navPos === 'fix' || $navPos === 'sticky' || $navPos === 'autoHide'}
     <script>
         /**

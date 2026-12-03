@@ -3,6 +3,18 @@
          xsi:noNamespaceSchemaLocation="https://www.quiqqer.com/docs/schemas/2.x/locale.xsd">
 <locales>
     <groups name="quiqqer/template-presentation" datatype="php">
+        <locale name="account.position" datatype="php" context="administration">
+            <de><![CDATA[Kontosymbol in der Navigation]]></de>
+        </locale>
+        <locale name="account.position.description" datatype="php" context="administration">
+            <de><![CDATA[Im Bereich „Navigations-Aktion“ steht meist ein einzelner Button-Baustein für eine wichtige Aktion, etwa „Kontakt aufnehmen“, „Angebot anfordern“ oder „Termin buchen“. Auf dem Desktop kann das Kontosymbol vor oder nach diesem Bereich stehen. Ist der Bereich leer, erscheint das Symbol bei beiden Einstellungen an derselben Stelle. Auf Mobilgeräten steht das eingeblendete Symbol neben der Menüschaltfläche. Voraussetzung ist eine Version von Frontend Users (quiqqer/frontend-users) mit Unterstützung für das Kontosymbol.]]></de>
+        </locale>
+        <locale name="account.position.beforeNavAction" datatype="php" context="administration">
+            <de><![CDATA[Vor der Bausteinzone]]></de>
+        </locale>
+        <locale name="account.position.navigation" datatype="php" context="administration">
+            <de><![CDATA[Nach der Bausteinzone]]></de>
+        </locale>
         <locale name="colorMode.title">
             <de><![CDATA[Standarddarstellung]]></de>
         </locale>

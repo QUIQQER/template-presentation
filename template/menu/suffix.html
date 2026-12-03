@@ -1,14 +1,10 @@
 {assign var=TemplateData value=$Template->getAttribute('TemplateData')}
 {assign var=socialData value=$TemplateData->getAttribute('socialData')}
 {assign var=LangSelect value=$TemplateData->getAttribute('LangSelectControl')}
-{assign var=Site value=$TemplateData->getAttribute('Site')}
 {assign var=showSocial value=$TemplateData->getAttribute('showSocialInMenu')}
 {assign var=searchData value=$TemplateData->getAttribute('searchData')}
 {assign var=showLangSelect value=$TemplateData->getAttribute('showLangSelectNav')}
 {assign var=colorMode value=$TemplateData->getAttribute('colorMode')}
-
-{assign var=BricksManager value=$TemplateData->getAttribute('BricksManager')}
-{assign var=navActionBricks value=$BricksManager->getBricksByArea('navAction', $Site)}
 
 <div class="header-bar__suffix hide-on-mobile">
     {if $showSocial && $socialData}
@@ -35,11 +31,7 @@
         </div>
     {/if}
 
-    {if !empty($navActionBricks)}
-        <div class="tpl-brickArea-navAction">
-            {foreach $navActionBricks as $Brick}
-                {$Brick->create()}
-            {/foreach}
-        </div>
+    {if empty($accountBeforeNavAction)}
+        {fetch template="template/menu/navAction.html" Template=$Template}
     {/if}
 </div>

@@ -1,0 +1,25 @@
+.header-bar-inner-nav:has(+ .header-bar__account) {
+    flex: 1;
+    min-width: 0;
+}
+.header-bar__account {
+    flex: none;
+    color: var(--qui-nav-link-color);
+}
+
+.quiqqer-menu-megaMenu__wrapperMobile > .header-bar__account {
+    margin-inline-start: auto;
+}
+.header-bar__colorMode--mobile + .header-bar__account,
+.header-bar__account + .quiqqer-menu-megaMenu-mobile-openerBtn {
+    margin-inline-start: 0.5rem;
+}
+.header-bar__account + .quiqqer-menu-megaMenu-mobile-openerBtn {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 0;
+}
+
+.header-bar__account-menu {
+    --qui-popover-gap: calc(max(0px, (var(--qui-nav-height) - var(--qui-btn-icon-size)) / 2) + 6px);
+}
