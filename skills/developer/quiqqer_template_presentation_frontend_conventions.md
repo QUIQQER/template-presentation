@@ -53,12 +53,12 @@ The canonical token prefix is `--qui-`. The most used families:
 
 ## Popovers
 
-Use `.qui-popover` for a floating surface and add `.qui-popover--menu` for a menu layout.
-The appearance is independent of Presentation controls; positioning, opening, keyboard handling,
-focus management and ARIA roles remain the caller's responsibility. Native `[popover]` menus stay
+Use `qui/controls/menu/Menu` for new action and selection menus. It owns positioning,
+keyboard navigation, focus and ARIA state. Use `.qui-popover` for a floating surface and add `.qui-popover--menu` for a menu layout.
+The appearance is independent of Presentation controls. Native `[popover]` menus stay
 hidden until opened. Non-native surfaces need their own visibility handling.
 
-The defaults in `bin/css/variables/popover.css` resolve on each `.qui-popover`, rather than on `:root`,
+The defaults in `qui/controls/menu/Popover.css` resolve on each `.qui-popover`, rather than on `:root`,
 so local colors and button radii are respected. Override public `--qui-popover-*` properties on a
 surface or an ancestor, or use the corresponding `--theme--qui-popover-*` hooks for theme defaults.
 Public properties take precedence; `--_popover-*` aliases are internal and must not be overridden.
@@ -66,9 +66,9 @@ Public properties take precedence; `--_popover-*` aliases are internal and must 
 Available suffixes:
 
 - Surface: `bgColor`, `color`, `borderColor`, `borderWidth`, `borderStyle`, `borderRadius`, `shadow`,
-  `padding`, `gap` (spacing between menu entries).
+  `padding`, `gap` (distance from the trigger), `row-gap` (spacing between entries), `width`.
 - Entries: `item-borderRadius`, `item-padding`, `item-gap`, `item-bgColor--hover`,
-  `item-fontWeight--selected`.
+  `item-fontWeight--selected`, `item-bgColor--active`, `item-color--active`.
 
 Surface defaults use the semantic surface/text colors, general border tokens, `--qui-radius-md`
 and `--qui-shadow-md`. Entry radii follow `--qui-btn-borderRadius`. Selection uses a check mark and

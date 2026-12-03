@@ -3,7 +3,7 @@
  *
  * index.html applies a stored choice before rendering. This handler changes
  * the mode, stores it per project and keeps every switch instance in sync.
- * It runs without waiting for QUI so the switches react immediately.
+ * Dropdowns bind the shared QUI menu when the module is ready.
  */
 (function () {
     "use strict";
@@ -15,38 +15,9 @@
         return;
     }
 
+    const dropdowns = new WeakMap();
     const modes = ['system', 'light', 'dark'];
     const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
-
-    /**
-     * @todo ANCHOR-POSITIONING-FALLBACK (review 2027-11): positions the dropdown
-     *       menu when CSS anchor positioning is missing (see the @supports block in
-     *       bin/css/components/colorModeSwitch.css). Check
-     *       https://caniuse.com/css-anchor-positioning; once position-area and
-     *       position-try-fallbacks are supported everywhere, remove
-     *       supportsAnchorPositioning, menuGap, viewportPadding, positionMenu and
-     *       their use in initDropdown (onViewportChange and its listeners).
-     */
-    const supportsAnchorPositioning = CSS.supports('position-area: block-end');
-    const menuGap = 6; // px, matches margin-block of the anchored menu
-    const viewportPadding = 8; // px, minimum distance to the viewport edge
-
-    function positionMenu(Toggle, Menu) {
-        const anchor = Toggle.getBoundingClientRect();
-        const width = Menu.offsetWidth;
-        const height = Menu.offsetHeight;
-        let top = anchor.bottom + menuGap;
-
-        if (top + height > window.innerHeight - viewportPadding && anchor.top - menuGap - height >= viewportPadding) {
-            top = anchor.top - menuGap - height;
-        }
-
-        const maxLeft = window.innerWidth - width - viewportPadding;
-        const left = Math.max(viewportPadding, Math.min(anchor.right - width, maxLeft));
-
-        Menu.style.top = top + 'px';
-        Menu.style.left = left + 'px';
-    }
 
     function getMode() {
         const mode = root.getAttribute('data-presentation-mode');
@@ -71,13 +42,20 @@
             }
 
             if (view === 'dropdown') {
-                setLabel(Switch.querySelector('[data-name="toggle"]'), mode);
+                const toggle = Switch.querySelector('[data-name="toggle"]');
+                setLabel(toggle, mode);
+                // The shared menu renders items on open. Mirror changes into the open rows without moving focus.
+                const panelId = toggle.getAttribute('aria-controls');
+                const rows = panelId && document.getElementById(panelId)?.querySelectorAll('[role="menuitemradio"]');
+                dropdowns.get(Switch)?.forEach((item, index) => {
+                    item.checked = modes[index] === mode;
+                    rows?.[index]?.setAttribute('aria-checked', String(item.checked));
+                });
+                return;
             }
 
-            const stateAttribute = view === 'dropdown' ? 'aria-checked' : 'aria-pressed';
-
             Switch.querySelectorAll('[data-name="option"]').forEach((Option) => {
-                Option.setAttribute(stateAttribute, Option.getAttribute('data-mode') === mode ? 'true' : 'false');
+                Option.setAttribute('aria-pressed', Option.getAttribute('data-mode') === mode ? 'true' : 'false');
             });
         });
     }
@@ -105,115 +83,31 @@
         }
     }
 
-    /**
-     * Dropdown: the toggle opens the menu as a popover (top layer, light dismiss,
-     * Escape and focus return by the browser). Keyboard handling follows the
-     * WAI-ARIA menu button pattern.
-     */
-    function initDropdown(Switch, index) {
-        const Toggle = Switch.querySelector('[data-name="toggle"]');
-        const Menu = Switch.querySelector('[data-name="menu"]');
-
-        if (!Toggle || !Menu || typeof Menu.showPopover !== 'function') {
-            return;
-        }
-
-        const items = Array.from(Menu.querySelectorAll('[data-name="option"]'));
-        const anchorName = '--tpl-colorModeSwitch-' + index;
-        let focusOnOpen = 'checked';
-
-        Menu.id = 'tpl-colorModeSwitch-menu-' + index;
-        Toggle.setAttribute('aria-controls', Menu.id);
-        Toggle.popoverTargetElement = Menu;
-        Toggle.style.setProperty('anchor-name', anchorName);
-        Menu.style.setProperty('position-anchor', anchorName);
-
-        // without preventScroll the browser may scroll the page to the sticky navigation
-        function focusItem(item) {
-            if (item) {
-                item.focus({preventScroll: true});
-            }
-        }
-
-        // the auto-hide navigation stays visible while aria-expanded is true
-        function onViewportChange() {
-            positionMenu(Toggle, Menu);
-        }
-
-        /**
-         * Return focus to the toggle before the menu hides. The browser only restores
-         * focus that existed before opening, and Safari does not focus buttons on
-         * click. beforetoggle fires synchronously, so Tab moves on from the toggle.
-         */
-        Menu.addEventListener('beforetoggle', (event) => {
-            if (event.newState === 'closed' && Menu.contains(document.activeElement)) {
-                Toggle.focus();
-            }
+    function initDropdown(Switch, Menu) {
+        const toggle = Switch.querySelector('[data-name="toggle"]');
+        // A warm MegaMenu cache can still contain the previous dropdown markup.
+        const cachedMenu = Switch.querySelector('[data-name="menu"]');
+        const menu = new Menu({
+            label: Switch.dataset.label || cachedMenu?.getAttribute('aria-label'),
+            menuClass: 'tpl-colorModeSwitch__menu'
         });
-
-        Menu.addEventListener('toggle', (event) => {
-            const isOpen = event.newState === 'open';
-
-            Toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-
-            if (!isOpen) {
-                window.removeEventListener('scroll', onViewportChange);
-                window.removeEventListener('resize', onViewportChange);
-                focusOnOpen = 'checked';
-                return;
-            }
-
-            if (!supportsAnchorPositioning) {
-                positionMenu(Toggle, Menu);
-                window.addEventListener('scroll', onViewportChange, {passive: true});
-                window.addEventListener('resize', onViewportChange, {passive: true});
-            }
-
-            if (focusOnOpen === 'first') {
-                focusItem(items[0]);
-            } else if (focusOnOpen === 'last') {
-                focusItem(items[items.length - 1]);
-            } else {
-                focusItem(items.find((item) => item.getAttribute('aria-checked') === 'true') || items[0]);
-            }
+        const choices = modes.map(mode => {
+            const cachedOption = cachedMenu?.querySelector('[data-name="option"][data-mode="' + mode + '"]');
+            return menu.addItem({
+                label: Switch.getAttribute('data-option-' + mode) || cachedOption?.textContent.trim(),
+                icon: toggle.querySelector('[data-mode="' + mode + '"]'),
+                className: 'tpl-colorModeSwitch__menuItem',
+                labelClass: 'tpl-colorModeSwitch__text',
+                indicator: Switch.querySelector('[data-name="indicator"]')?.content.firstElementChild ||
+                    cachedOption?.querySelector('.qui-popover__indicator'),
+                checked: mode === getMode(),
+                onSelect: () => setMode(mode)
+            });
         });
-
-        Toggle.addEventListener('keydown', (event) => {
-            if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') {
-                return;
-            }
-
-            event.preventDefault();
-            focusOnOpen = event.key === 'ArrowDown' ? 'first' : 'last';
-
-            if (Menu.matches(':popover-open')) {
-                focusItem(focusOnOpen === 'first' ? items[0] : items[items.length - 1]);
-                return;
-            }
-
-            Menu.showPopover();
-        });
-
-        Menu.addEventListener('keydown', (event) => {
-            const current = items.indexOf(document.activeElement);
-            const targets = {
-                ArrowDown: items[(current + 1) % items.length],
-                ArrowUp: items[(current - 1 + items.length) % items.length],
-                Home: items[0],
-                End: items[items.length - 1]
-            };
-
-            if (event.key === 'Tab') {
-                // closing returns focus to the toggle, Tab then moves on from there
-                Menu.hidePopover();
-                return;
-            }
-
-            if (targets[event.key]) {
-                event.preventDefault();
-                focusItem(targets[event.key]);
-            }
-        });
+        cachedMenu?.remove();
+        dropdowns.set(Switch, choices);
+        menu.bind(toggle);
+        toggle.disabled = false;
     }
 
     document.addEventListener('click', (event) => {
@@ -235,7 +129,6 @@
         }
 
         setMode(mode);
-        Switch.querySelector('[data-name="menu"]')?.hidePopover?.();
     });
 
     // choice changed in another tab of the same project
@@ -262,7 +155,12 @@
         }
     });
 
-    document.querySelectorAll('[data-name="tpl-colorModeSwitch"][data-view="dropdown"]').forEach(initDropdown);
+    const switches = document.querySelectorAll('[data-name="tpl-colorModeSwitch"][data-view="dropdown"]');
+    if (switches.length) {
+        whenQuiLoaded().then(() => require(['qui/controls/menu/Menu'], Menu => {
+            switches.forEach(element => initDropdown(element, Menu));
+        }));
+    }
 
     // labels and selected states were rendered for the operator default
     syncSwitches(getMode());

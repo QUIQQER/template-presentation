@@ -142,40 +142,8 @@
     width: 0.875em;
     height: 0.875em;
     opacity: 0.7;
-    transition: transform 0.2s ease;
 }
 
 .tpl-colorModeSwitch__toggle[aria-expanded="true"] .tpl-colorModeSwitch__icon--chevron-down {
     transform: rotate(180deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .tpl-colorModeSwitch__icon--chevron-down {
-        transition: none;
-    }
-}
-
-.tpl-colorModeSwitch__menu {
-    /* reset the centered UA popover box */
-    inset: auto;
-    margin: 0;
-    min-width: 11rem;
-}
-
-/**
- * Below the toggle, right-aligned, flipping at the viewport edges.
- * bin/init.js gives each toggle a unique anchor name.
- *
- * @todo ANCHOR-POSITIONING-FALLBACK (review 2027-11): bin/init.js positions
- *       the menu itself when this @supports block does not apply. Check
- *       https://caniuse.com/css-anchor-positioning; once position-area and
- *       position-try-fallbacks are supported everywhere (Baseline widely
- *       available), remove the fallback in bin/init.js and this note.
- */
-@supports (position-area: block-end) {
-    .tpl-colorModeSwitch__menu {
-        margin-block: 0.375rem;
-        position-area: block-end span-inline-start;
-        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
-    }
 }
