@@ -451,7 +451,7 @@ section.quiqqer-portfolio-list {
 
 .qui-form legend {
     background: none;
-    float: none !important; /* komischer bug in chrome */
+    float: none;
     margin-bottom: 10px;
     padding: 0;
     width: auto;
