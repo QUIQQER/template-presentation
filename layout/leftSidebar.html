@@ -16,7 +16,7 @@
 {assign var=suffixContentBricks value=$BricksManager->getBricksByArea('suffixContentBricks', $Site)}
 
 <div class="tpl-layout-two-columns tpl-layout-two-columns--leftSidebar">
-    <main class="tpl-layout-two-columns__main">
+    <main class="tpl-layout-two-columns__content">
         {if !empty($prefixContentBricks)}
             <div class="tpl-brickArea-contentPrefix">
                 {foreach from=$prefixContentBricks item=Brick}
@@ -27,7 +27,7 @@
         {/if}
 
         {if $Template->getBody()}
-            <div class="main-content" style="{$mainContentSpacingTopCSSVar} {$mainContentSpacingBottomCSSVar}">
+            <div class="tpl-page-content" style="{$mainContentSpacingTopCSSVar} {$mainContentSpacingBottomCSSVar}">
                 {if !$showHeader && ($showPageTitle || $showPageShort)}
                     <div class="content-header page-intro">
                         {if $showPageTitle}

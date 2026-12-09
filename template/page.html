@@ -54,11 +54,11 @@
 
     {template_event name="quiqqer::template::body::beforeMain" Template=$Template}
     {if $layoutType == 'layout/fullWidth'}
-        <div class="main-contentWrapper main-contentWrapper--fullWidth">
+        <div class="tpl-layout-wrapper tpl-layout-wrapper--fullWidth">
             {$Template->getLayout()}
         </div>
     {else}
-        <div class="main-contentWrapper grid-container">
+        <div class="tpl-layout-wrapper grid-container">
             {$Template->getLayout()}
         </div>
     {/if}

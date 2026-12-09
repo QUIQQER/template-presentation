@@ -40,7 +40,10 @@ final class TemplateDataLayoutTest extends TestCase
             ->disableOriginalConstructor()
             ->onlyMethods(['getBody'])
             ->getMock();
-        $Template->method('getBody')->willReturn('<p>Page content</p>');
+        $body = '<p>Page content</p>';
+        $Template->method('getBody')->willReturnCallback(static function () use (&$body): string {
+            return $body;
+        });
         $Template->setAttribute('TemplateData', $TemplateData);
 
         require_once OPT_DIR . 'smarty/smarty/libs/bootstrap.php';
@@ -50,6 +53,7 @@ final class TemplateDataLayoutTest extends TestCase
         $file = dirname(__DIR__, 3) . '/layout/' . $layout . '.html';
 
         $output = $Engine->fetch($file);
+        self::assertStringContainsString('class="tpl-page-content', $output);
         self::assertStringContainsString('Page title from the site', $output);
         self::assertStringContainsString('Page summary from the site', $output);
         self::assertStringContainsString('<p>Page content</p>', $output);
@@ -58,6 +62,12 @@ final class TemplateDataLayoutTest extends TestCase
         $TemplateData->setAttribute('showHeader', true);
 
         self::assertStringNotContainsString('page-intro', $Engine->fetch($file));
+
+        $body = '';
+        $TemplateData->setAttribute('showHeader', false);
+        $emptyLayout = $Engine->fetch($file);
+        self::assertStringNotContainsString('tpl-page-content', $emptyLayout);
+        self::assertStringNotContainsString('page-intro', $emptyLayout);
     }
 
     /** @return iterable<string, array{string}> */

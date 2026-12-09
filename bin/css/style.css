@@ -72,7 +72,7 @@ body {
     }
 }
 
-.tpl-layout-two-columns__main {
+.tpl-layout-two-columns__content {
     grid-area: main;
 }
 
@@ -362,7 +362,7 @@ section.quiqqer-portfolio-list {
     margin-bottom: var(--qui-row-spacing--small);
 }
 
-.main-content {
+.tpl-page-content {
     margin-top: var(--qui-tpl-spacing--top);
     margin-bottom: var(--qui-tpl-spacing--bottom);
 }
