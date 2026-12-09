@@ -128,6 +128,15 @@ table {
     max-width: 100%;
 }
 
+:where(tr) {
+    border-block: 1px solid var(--qui-border-color);
+}
+
+:where(th, td) {
+    border-inline: 1px solid var(--qui-border-color);
+    padding: 0.5rem;
+}
+
 .table-full {
     width: 100%;
 }

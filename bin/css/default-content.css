@@ -58,11 +58,6 @@
         margin-block-start: 0.375em;
     }
 
-    th, td {
-        border: 1px solid var(--qui-border-color);
-        padding: 0.5rem;
-    }
-
     * + blockquote,
     * + pre {
         margin-block-start: var(--qui-spacing, 1rem);
