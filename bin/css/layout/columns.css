@@ -18,6 +18,39 @@
     flex: 1 1 var(--min);
 }
 
+.qui-columns-2,
+.qui-grid-3 {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--qui-layout-gap);
+}
+
+.qui-columns-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Six tracks let each item take one third or one half of the same grid. */
+.qui-grid-3 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.qui-grid-3 > * {
+    grid-column: span 2;
+}
+
+@container (42rem <= width < 64rem) {
+    .qui-grid-3 > * {
+        grid-column: span 3;
+    }
+}
+
+@container (width < 42rem) {
+    .qui-columns-2 > *,
+    .qui-grid-3 > * {
+        grid-column: 1 / -1;
+    }
+}
+
 /**
  * Grid columns
  */
