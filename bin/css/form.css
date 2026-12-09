@@ -155,3 +155,105 @@ select:focus {
         padding-right: 1.25em;
     }
 }
+
+/* The ProductPicker button hides its radio. The standalone product filter
+   supplies its own checkbox size and native accent color. */
+input[type="checkbox"]:where(:not([switch], [role="switch"], .quiqqer-products-search-form--standalone input)),
+input[type="radio"]:where(:not(.quiqqer-products-controls-product-productPicker__options--button-style1 input)) {
+    &:focus-visible {
+        outline: 2px solid var(--qui-colors-focus-ring);
+        outline-offset: 3px;
+    }
+
+    @media screen and (forced-colors: none) {
+        /* Bound the primary color's lightness only when the theme supplies no accent. */
+        --_choice-accent: var(
+            --theme--qui-input-checkbox-radio-accentColor,
+            light-dark(
+                lab(from var(--qui-colors-primary) min(l, 55) a b),
+                lab(from var(--qui-colors-primary) max(l, 65) a b)
+            )
+        );
+        --_choice-duration: var(--qui-transition-duration);
+        appearance: none;
+        box-sizing: border-box;
+        height: 1.25rem;
+        flex-shrink: 0;
+        border: 2px solid var(--qui-colors-text-muted);
+        border-radius: .32rem;
+        background: var(--qui-colors-background);
+        cursor: pointer;
+        transition: none;
+
+        /* These filters also size text inputs, sometimes after the template CSS. */
+        &,
+        .quiqqer-products-search-field-container-field &,
+        .quiqqer-products-productList-filter-entry & {
+            width: 1.25rem;
+            padding: 0;
+        }
+
+        &:disabled {
+            --_choice-accent: var(--qui-colors-text-muted);
+            cursor: not-allowed;
+        }
+
+        &:checked,
+        &[type="checkbox"]:indeterminate {
+            border-color: var(--_choice-accent);
+        }
+
+        &::before {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+        }
+
+        &:checked::before,
+        &[type="checkbox"]:indeterminate::before {
+            opacity: 1;
+            transition: opacity var(--_choice-duration) cubic-bezier(.23, 1, .32, 1);
+        }
+
+        &[type="checkbox"]::before {
+            background: var(--_choice-accent);
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m1.5 6 3 3 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / .7rem .7rem no-repeat;
+        }
+
+        &[type="checkbox"]:indeterminate::before {
+            mask: linear-gradient(black, black) center / .625rem 2px no-repeat;
+        }
+
+        &[type="radio"] {
+            border-radius: 50%;
+        }
+
+        &[type="radio"]::before {
+            background: radial-gradient(circle at center, var(--_choice-accent) calc(.25rem - .5px), transparent calc(.25rem + .5px));
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            &[type="checkbox"]::before {
+                opacity: 1;
+                clip-path: inset(0 100% 0 0);
+                transition: clip-path var(--_choice-duration) cubic-bezier(.23, 1, .32, 1);
+            }
+
+            &[type="checkbox"]:checked::before,
+            &[type="checkbox"]:indeterminate::before {
+                clip-path: inset(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            --_choice-duration: 100ms;
+        }
+
+        &:focus-visible {
+            --_choice-duration: 0s;
+            outline-color: var(--_choice-accent);
+        }
+    }
+}
