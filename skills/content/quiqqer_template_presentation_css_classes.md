@@ -15,6 +15,12 @@ its project-specific additions.
 
 ## Utility Classes
 
+- Layout: use `.flexbox-grid` for a row of flexible items that wrap as needed.
+  Use `.qui-columns-2` on a container for two equal columns with the template's layout gap.
+  Below a container width of 42rem its direct children stack. The children need no classes.
+  Example: `<div class="qui-columns-2"><section>…</section><section>…</section></div>`.
+  Use `.qui-grid-3` for up to three equal columns. It shows one column below 42rem,
+  two from 42rem, and three from 64rem of container width.
 - Typography: `.h1`–`.h6` (heading look without changing the heading level), `.display-1`–`.display-4`,
   `.fs-xs`–`.fs-6xl`, `.fs-body`, `.fw-normal`, `.fw-bold`, `.fw-bolder`, `.fw-heading`, `.lh-xs`–`.lh-lg`,
   `.lh-base`, `.lh-heading`, `.lead`.
