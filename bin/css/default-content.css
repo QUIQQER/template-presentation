@@ -1,7 +1,7 @@
 /* Editorial fields can contain bricks with their own layout and rich text fields. */
 @scope (.default-content) to ([data-brickid]) {
-    :is(h1, h2, h3, h4, h5, h6):where(:not(:last-child)) {
-        margin-block-end: 0.5em;
+    :where(p, ul, ol, dl, pre, blockquote, figure) {
+        margin: 0;
     }
 
     /* A chapter wrapped in a section has the same rhythm as a flat heading. */

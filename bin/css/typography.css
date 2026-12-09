@@ -21,6 +21,19 @@ strong {
     font-weight: bold;
 }
 
+/* Keep text flush at the edges of its container. */
+:where(h1, h2, h3, h4, h5, h6, p) {
+    margin-block: 0;
+}
+
+:where(h1, h2, h3, h4, h5, h6):where(:not(:last-child)) {
+    margin-block-end: 0.5em;
+}
+
+:where(p:not(:last-child)) {
+    margin-block-end: var(--qui-spacing);
+}
+
 /**
  * Headings
  * Keep font styles in sync with the .h1-.h6 block in utility/typography.css
@@ -33,7 +46,6 @@ h1, h2, h3, h4, h5, h6 {
 
 h1 {
     font-size: var(--qui-fs-1);
-    margin: 0;
 }
 
 h2 {
@@ -102,7 +114,7 @@ a:hover {
 }
 
 /**
- * Lists need room for native outside markers after the universal reset.
+ * Reserve space for native outside markers.
  */
 ul, ol {
     padding-inline-start: 2em;
@@ -156,11 +168,4 @@ table {
 .template-table-scroll:focus-visible {
     outline: 2px solid var(--qui-colors-focus-ring);
     outline-offset: -2px;
-}
-
-/**
- * Misc
- */
-[hidden] {
-    display: none !important;
 }

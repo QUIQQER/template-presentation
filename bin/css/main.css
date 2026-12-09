@@ -10,10 +10,11 @@
 @import "variables/spacing.css";
 @import "variables/typography.css";
 
-/* todo: remove */
-
 /* base */
-@import "normalize.css"; /* css reset */
+/* Keep native form font inheritance and browser adjustments, including iOS text sizing.
+   The template targets the current and previous Chrome, Edge, Firefox and Safari (including iOS).
+   See ../../docs/normalize.md for the rule audit and browser results. */
+@import "normalize.css";
 @import "fonts.css";
 @import "form.css";
 @import "nav.css";

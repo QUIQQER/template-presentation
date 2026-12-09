@@ -1,5 +1,8 @@
 /*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */
 
+/* When updating Normalize.css, review the two QUIQQER adaptations below
+   for h1 and [hidden]. See ../../docs/normalize.md and ticket #37. */
+
 /* Document
    ========================================================================== */
 
@@ -35,9 +38,12 @@ main {
 /**
  * Correct the font size and margin on `h1` elements within `section` and
  * `article` contexts in Chrome, Firefox, and Safari.
+ *
+ * QUIQQER uses :where(h1) so the later zero-specificity heading rules in
+ * typography.css can set the margins. Upstream's h1 selector would win.
  */
 
-h1 {
+:where(h1) {
     font-size: 2em;
     margin: 0.67em 0;
 }
@@ -341,9 +347,11 @@ template {
 }
 
 /**
- * Add the correct display in IE 10.
+ * QUIQQER uses !important to keep hidden controls out of layout even when
+ * they set their own display. Exclude hidden="until-found" so the browser
+ * can reveal the content through find-in-page or fragment navigation.
  */
 
-[hidden] {
-    display: none;
+[hidden]:not([hidden="until-found" i]) {
+    display: none !important;
 }

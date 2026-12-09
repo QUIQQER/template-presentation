@@ -93,6 +93,16 @@ Selection has no persistent background; hover/focus adds a background, and keybo
 
 ## Spacing
 
+Plain headings and paragraphs start flush. When another element follows in the same
+container, a heading gets `0.5em` below it and a paragraph gets `--qui-spacing`.
+As the last child, either has zero bottom margin.
+An info box with an `h3` and two paragraphs needs no spacing classes. Use `.default-content`
+on an editorial field for article spacing, including larger gaps before new chapters.
+
+When a grid or flex header sets its own `gap`, reset the margins of its direct text
+children in the component CSS, e.g. `.card-header > :where(h3, p) { margin-block: 0; }`.
+To restore browser spacing for an individual element, use `margin-block: revert`.
+
 Inspect the relevant template and component conventions before choosing distances. This skill does
 not prescribe a spacing token family or scale. When no established token fits the intended use,
 purposeful component-owned values such as `1.5rem` are allowed; do not create variables merely to

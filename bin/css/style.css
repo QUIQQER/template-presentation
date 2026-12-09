@@ -1,12 +1,10 @@
 @CHARSET "UTF-8";
 
-* {
-    -moz-box-sizing: border-box;
-    -webkit-box-sizing: border-box;
-
+/* Share the box model with generated content. Layouts and controls own their spacing. */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
 .mobile-grid-5, .mobile-grid-10, .mobile-grid-15, .mobile-grid-20, .mobile-grid-25, .mobile-grid-30, .mobile-grid-35, .mobile-grid-40, .mobile-grid-45, .mobile-grid-50, .mobile-grid-55, .mobile-grid-60, .mobile-grid-65, .mobile-grid-70, .mobile-grid-75, .mobile-grid-80, .mobile-grid-85, .mobile-grid-90, .mobile-grid-95, .mobile-grid-100, .mobile-grid-33, .mobile-grid-66, .grid-5, .grid-10, .grid-15, .grid-20, .grid-25, .grid-30, .grid-35, .grid-40, .grid-45, .grid-50, .grid-55, .grid-60, .grid-65, .grid-70, .grid-75, .grid-80, .grid-85, .grid-90, .grid-95, .grid-100, .grid-33, .grid-66, .grid-container {
@@ -319,6 +317,27 @@ section.quiqqer-portfolio-list {
 .tpl-presentation-row {
     padding-top: var(--qui-tpl-spacing--top);
     padding-bottom: var(--qui-tpl-spacing--bottom);
+}
+
+/* Lists and figures inside control layouts start flush. */
+@scope (.tpl-brick__inner, .control-template) to (.default-content) {
+    :where(ul, ol) {
+        margin-block: 0;
+    }
+
+    :where(.control-content figure) {
+        margin: 0;
+    }
+}
+
+:where(.quiqqer-blog-entry__more-list) {
+    margin-block: 0;
+}
+
+/* Profile extensions may wrap the title separately from the form or list. */
+:where(.quiqqer-frontendUsers-profile-section, .quiqqer-frontendUsers-userdata-section)
+    > :where(:has(> h2:only-child):not(:last-child)) {
+    margin-block-end: calc(var(--qui-fs-2) / 2);
 }
 
 .content-header,
